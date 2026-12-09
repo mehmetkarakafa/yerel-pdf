@@ -5,9 +5,9 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker
 
 export { pdfjsLib }
 
-export async function loadPdfJsDocument(data: Uint8Array | ArrayBuffer) {
+export async function loadPdfJsDocument(data: Uint8Array | ArrayBuffer, password?: string) {
   const bytes = data instanceof Uint8Array ? data.slice() : new Uint8Array(data.slice(0))
-  const loadingTask = pdfjsLib.getDocument({ data: bytes })
+  const loadingTask = pdfjsLib.getDocument({ data: bytes, password })
   return loadingTask.promise
 }
 

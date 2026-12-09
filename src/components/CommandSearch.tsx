@@ -136,7 +136,7 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
 
         <div className="px-4 py-2 border-t border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900/60 flex items-center justify-between text-[11px] text-stone-500 dark:text-zinc-400">
           <span>↑↓ Gezin · Enter Seç · Esc Kapat</span>
-          <span>12 Yerel Araç</span>
+          <span>{TOOLS.length} Yerel Araç</span>
         </div>
       </div>
     </div>

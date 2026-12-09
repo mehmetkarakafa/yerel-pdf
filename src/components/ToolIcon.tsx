@@ -11,6 +11,13 @@ import {
   Crop,
   ShieldCheck,
   FileCode2,
+  Lock,
+  Unlock,
+  PenTool,
+  EyeOff,
+  Edit3,
+  GitCompareArrows,
+  BookOpen,
 } from 'lucide-react'
 import type { ToolDef } from '../config/tools'
 
@@ -45,5 +52,19 @@ export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
       return <ShieldCheck className={className} />
     case 'FileCode2':
       return <FileCode2 className={className} />
+    case 'Lock':
+      return <Lock className={className} />
+    case 'Unlock':
+      return <Unlock className={className} />
+    case 'PenTool':
+      return <PenTool className={className} />
+    case 'EyeOff':
+      return <EyeOff className={className} />
+    case 'Edit3':
+      return <Edit3 className={className} />
+    case 'GitCompareArrows':
+      return <GitCompareArrows className={className} />
+    case 'BookOpen':
+      return <BookOpen className={className} />
   }
 }

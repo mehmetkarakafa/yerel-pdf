@@ -22,6 +22,13 @@ export interface ToolDef {
     | 'Crop'
     | 'ShieldCheck'
     | 'FileCode2'
+    | 'Lock'
+    | 'Unlock'
+    | 'PenTool'
+    | 'EyeOff'
+    | 'Edit3'
+    | 'GitCompareArrows'
+    | 'BookOpen'
   accentBg: string
   accentText: string
 }
@@ -181,6 +188,94 @@ export const TOOLS: ToolDef[] = [
     iconName: 'FileCode2',
     accentBg: 'bg-slate-100 dark:bg-slate-800/70',
     accentText: 'text-slate-700 dark:text-slate-300',
+  },
+  {
+    id: 'protect',
+    slug: 'pdf-sifrele',
+    title: 'PDF Şifrele',
+    shortDesc: 'Belgene açılış şifresi ve yazdırma/kopyalama/düzenleme izinleri koy.',
+    category: 'gizlilik',
+    categoryLabel: 'Gizlilik & AI',
+    keywords: ['şifre', 'şifrele', 'koru', 'parola', 'kilit', 'aes', 'izin'],
+    badge: 'AES',
+    iconName: 'Lock',
+    accentBg: 'bg-emerald-50 dark:bg-emerald-950/50',
+    accentText: 'text-emerald-600 dark:text-emerald-400',
+  },
+  {
+    id: 'unlock',
+    slug: 'pdf-kilit-ac',
+    title: 'PDF Kilidini Aç',
+    shortDesc: 'Bildigin şifreyle PDF belgesindeki parola korumasını kalıcı olarak kaldır.',
+    category: 'gizlilik',
+    categoryLabel: 'Gizlilik & AI',
+    keywords: ['kilit aç', 'şifre kaldır', 'parola sil', 'unlock', 'kilitli'],
+    iconName: 'Unlock',
+    accentBg: 'bg-teal-50 dark:bg-teal-950/50',
+    accentText: 'text-teal-600 dark:text-teal-400',
+  },
+  {
+    id: 'sign',
+    slug: 'imzala-pdf',
+    title: 'PDF İmzala',
+    shortDesc: 'Parmağınla/fareyle imza çiz, yaz veya görsel yükle; doğrudan sayfaya yerleştir.',
+    category: 'gizlilik',
+    categoryLabel: 'Gizlilik & AI',
+    keywords: ['imza', 'imzala', 'e-imza', 'el yazısı', 'onay'],
+    iconName: 'PenTool',
+    accentBg: 'bg-blue-50 dark:bg-blue-950/50',
+    accentText: 'text-blue-600 dark:text-blue-400',
+  },
+  {
+    id: 'redact',
+    slug: 'bilgi-karart',
+    title: 'Bilgi Karart (Gerçek Sansür)',
+    shortDesc: 'Seçili alanları piksel düzeyinde kalıcı karart; TC/IBAN asla kopyalanamaz.',
+    category: 'gizlilik',
+    categoryLabel: 'Gizlilik & AI',
+    keywords: ['karart', 'sansür', 'gizle', 'redact', 'tc', 'iban', 'kalıcı sil'],
+    badge: 'Güvenli',
+    iconName: 'EyeOff',
+    accentBg: 'bg-zinc-100 dark:bg-zinc-800/80',
+    accentText: 'text-zinc-800 dark:text-zinc-200',
+  },
+  {
+    id: 'edit',
+    slug: 'pdf-duzenle',
+    title: 'PDF Düzenleyici',
+    shortDesc: 'Metin, fosforlu vurgu, kutu, serbest çizim ve görsel ekleyerek PDF düzenle.',
+    category: 'duzenle',
+    categoryLabel: 'Düzenle',
+    keywords: ['düzenle', 'metin ekle', 'vurgula', 'çiz', 'kalem', 'not', 'edit'],
+    badge: 'Yeni',
+    iconName: 'Edit3',
+    accentBg: 'bg-red-50 dark:bg-red-950/50',
+    accentText: 'text-red-600 dark:text-red-400',
+  },
+  {
+    id: 'compare',
+    slug: 'pdf-karsilastir',
+    title: 'PDF Karşılaştır',
+    shortDesc: 'İki PDF sürümünü yan yana görsel piksel farkı ve satır satır metin farkıyla kıyasla.',
+    category: 'iyilestir',
+    categoryLabel: 'İyileştir',
+    keywords: ['karşılaştır', 'fark', 'diff', 'compare', 'kıyasla', 'sürüm'],
+    iconName: 'GitCompareArrows',
+    accentBg: 'bg-amber-50 dark:bg-amber-950/50',
+    accentText: 'text-amber-700 dark:text-amber-400',
+  },
+  {
+    id: 'nup',
+    slug: 'nup-yazdir',
+    title: 'Kitapçık / N-Up & Ters Sıra',
+    shortDesc: 'Tek sayfaya 2 veya 4 slayt/sayfa sığdır ya da sayfa sırasını ters çevir.',
+    category: 'duzenle',
+    categoryLabel: 'Düzenle',
+    keywords: ['kitapçık', 'n-up', '2 sayfa', '4 sayfa', 'slayt', 'ters sıra', 'yazdır'],
+    badge: 'Öğrenci',
+    iconName: 'BookOpen',
+    accentBg: 'bg-sky-50 dark:bg-sky-950/50',
+    accentText: 'text-sky-600 dark:text-sky-400',
   },
 ]
 

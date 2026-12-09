@@ -17,6 +17,13 @@ import { WatermarkTool } from './tools/WatermarkTool'
 import { CropTool } from './tools/CropTool'
 import { MetadataTool } from './tools/MetadataTool'
 import { PdfToMarkdownTool } from './tools/PdfToMarkdownTool'
+import { ProtectTool } from './tools/ProtectTool'
+import { UnlockTool } from './tools/UnlockTool'
+import { SignTool } from './tools/SignTool'
+import { RedactTool } from './tools/RedactTool'
+import { EditTool } from './tools/EditTool'
+import { CompareTool } from './tools/CompareTool'
+import { NUpTool } from './tools/NUpTool'
 
 function readSlugFromHash(): string | null {
   const hash = window.location.hash
@@ -197,6 +204,20 @@ export function App() {
         return <MetadataTool {...props} />
       case 'pdf-to-md':
         return <PdfToMarkdownTool {...props} />
+      case 'protect':
+        return <ProtectTool {...props} />
+      case 'unlock':
+        return <UnlockTool {...props} />
+      case 'sign':
+        return <SignTool {...props} />
+      case 'redact':
+        return <RedactTool {...props} />
+      case 'edit':
+        return <EditTool {...props} />
+      case 'compare':
+        return <CompareTool {...props} />
+      case 'nup':
+        return <NUpTool {...props} />
       default:
         return null
     }
