@@ -29,6 +29,7 @@ import {
   ImageDown,
   Camera,
   Archive,
+  Languages,
 } from 'lucide-react'
 import type { ToolDef } from '../config/tools'
 
@@ -99,5 +100,7 @@ export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
       return <Camera className={className} />
     case 'Archive':
       return <Archive className={className} />
+    case 'Languages':
+      return <Languages className={className} />
   }
 }

@@ -40,6 +40,7 @@ export interface ToolDef {
     | 'ImageDown'
     | 'Camera'
     | 'Archive'
+    | 'Languages'
   accentBg: string
   accentText: string
 }
@@ -427,6 +428,19 @@ export const TOOLS: ToolDef[] = [
     iconName: 'Archive',
     accentBg: 'bg-teal-50 dark:bg-teal-950/50',
     accentText: 'text-teal-600 dark:text-teal-400',
+  },
+  {
+    id: 'translate-pdf',
+    slug: 'pdf-cevir',
+    title: 'PDF Çevir (Tüm Diller)',
+    shortDesc: 'Kaç sayfa veya kaç MB olursa olsun PDF belgelerini istediğin dile çevir; PDF, Word veya çift dilli indir.',
+    category: 'donustur',
+    categoryLabel: 'Dönüştür',
+    keywords: ['çevir', 'tercüme', 'translate', 'dil', 'ingilizce', 'türkçe', 'almanca', 'arapça', 'sınırsız'],
+    badge: 'Sınırsız',
+    iconName: 'Languages',
+    accentBg: 'bg-violet-50 dark:bg-violet-950/50',
+    accentText: 'text-violet-600 dark:text-violet-400',
   },
 ]
 

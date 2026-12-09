@@ -11,6 +11,36 @@ export async function loadPdfJsDocument(data: Uint8Array | ArrayBuffer, password
   return loadingTask.promise
 }
 
+export async function loadPdfJsFromFile(
+  file: File,
+  password?: string,
+): Promise<{ doc: pdfjsLib.PDFDocumentProxy; dispose: () => void }> {
+  const url = URL.createObjectURL(file)
+  try {
+    const loadingTask = pdfjsLib.getDocument({
+      url,
+      password,
+      disableAutoFetch: true,
+      disableStream: false,
+    })
+    const doc = await loadingTask.promise
+    return {
+      doc,
+      dispose: () => {
+        try {
+          void doc.destroy()
+        } catch {
+          // ignore destroy errors
+        }
+        URL.revokeObjectURL(url)
+      },
+    }
+  } catch (err) {
+    URL.revokeObjectURL(url)
+    throw err
+  }
+}
+
 export async function renderPdfPageToDataUrl(
   pdfDoc: pdfjsLib.PDFDocumentProxy,
   pageNumber: number,

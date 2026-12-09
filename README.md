@@ -6,11 +6,11 @@ YerelPDF, belgelerinizi hiçbir üçüncü taraf sunucuya yüklemeden doğrudan 
 
 ## Öne Çıkan Özellikler
 - **%100 Cihaz İçi İşlem (Zero-Upload):** Belgeleriniz bilgisayarınızdan veya telefonunuzdan asla çıkmaz.
-- **30 Ücretsiz Araç:** Birleştirme, bölme, hedef boyuta sıkıştırma, kimlik PDF, şifreleme, imza, gerçek karartma, OCR, form doldurma, iş akışı, PDF/A ve Office dönüşümleri.
+- **31 Ücretsiz Araç:** Birleştirme, bölme, hedef boyuta sıkıştırma, kimlik PDF, şifreleme, imza, gerçek karartma, OCR, form doldurma, iş akışı, PDF/A, sınırsız PDF çeviri ve Office dönüşümleri.
 - **Çevrimdışı PWA & Çift Dil (TR/EN):** Chrome/Edge veya mobilden uygulama gibi kurulabilir; tek tıkla Türkçe / İngilizce arayüz desteği sunar.
 - **Hızlı UX:** `Ctrl+K` anında arama, favori araç sabitleme ve Karanlık/Aydınlık tema.
 
-## Tüm 30 Araç
+## Tüm 31 Araç
 1. **PDF Birleştir**
 2. **PDF Böl & Ayıkla** (tek PDF veya ayrı dosyalar ZIP)
 3. **Sayfa Düzenle & Döndür**
@@ -41,6 +41,7 @@ YerelPDF, belgelerinizi hiçbir üçüncü taraf sunucuya yüklemeden doğrudan 
 28. **PDF’den Görsel Ayıkla** (gömülü fotoğraf ve grafikleri tekli PNG veya ZIP olarak çıkar)
 29. **Belge Tara (Kamera → PDF)** (web kamerası veya mobil kamera + netleştirme/S-B tarama filtresi)
 30. **PDF → PDF/A (Arşiv)** (ISO PDF/A-1b XMP arşiv üst verisi & şeffaflık temizleme)
+31. **PDF Çevir (Tüm Diller)** (sınırsız sayfa & MB, 30+ dil, çift dilli mod, PDF/Word/Markdown çıktı ve opsiyonel yerel API)
 
 ## Teknoloji Yığını
 - **Arayüz:** React 19, TypeScript, Vite 6, Tailwind CSS v4, Lucide Icons, `vite-plugin-pwa`

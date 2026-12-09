@@ -43,6 +43,7 @@ import { PdfToWordTool } from './tools/PdfToWordTool'
 import { ExtractImagesTool } from './tools/ExtractImagesTool'
 import { ScanToPdfTool } from './tools/ScanToPdfTool'
 import { PdfATool } from './tools/PdfATool'
+import { TranslatePdfTool } from './tools/TranslatePdfTool'
 
 function readSlugFromHash(): string | null {
   const hash = window.location.hash
@@ -288,6 +289,8 @@ export function App() {
         return <ScanToPdfTool {...props} />
       case 'pdf-a':
         return <PdfATool {...props} />
+      case 'translate-pdf':
+        return <TranslatePdfTool {...props} />
       default:
         return null
     }

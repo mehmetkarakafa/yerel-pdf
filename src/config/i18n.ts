@@ -300,6 +300,12 @@ export const TOOL_EN: Record<
     categoryLabel: 'Optimize',
     keywords: ['pdfa', 'pdf/a', 'archive', 'iso', 'xmp', 'compliance'],
   },
+  'translate-pdf': {
+    title: 'Translate PDF (All Languages)',
+    shortDesc: 'Translate PDFs of any page count or file size into 30+ languages and export as PDF, Word, or bilingual.',
+    categoryLabel: 'Convert',
+    keywords: ['translate', 'translator', 'language', 'multilingual', 'bilingual', 'pdf', 'unlimited'],
+  },
 }
 
 export function getToolText(tool: ToolDef, lang: Lang) {
