@@ -1,0 +1,49 @@
+import {
+  Combine,
+  Scissors,
+  LayoutGrid,
+  Minimize2,
+  ImagePlus,
+  Images,
+  IdCard,
+  Hash,
+  Stamp,
+  Crop,
+  ShieldCheck,
+  FileCode2,
+} from 'lucide-react'
+import type { ToolDef } from '../config/tools'
+
+interface ToolIconProps {
+  name: ToolDef['iconName']
+  className?: string
+}
+
+export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
+  switch (name) {
+    case 'Combine':
+      return <Combine className={className} />
+    case 'Scissors':
+      return <Scissors className={className} />
+    case 'LayoutGrid':
+      return <LayoutGrid className={className} />
+    case 'Minimize2':
+      return <Minimize2 className={className} />
+    case 'ImagePlus':
+      return <ImagePlus className={className} />
+    case 'Images':
+      return <Images className={className} />
+    case 'IdCard':
+      return <IdCard className={className} />
+    case 'Hash':
+      return <Hash className={className} />
+    case 'Stamp':
+      return <Stamp className={className} />
+    case 'Crop':
+      return <Crop className={className} />
+    case 'ShieldCheck':
+      return <ShieldCheck className={className} />
+    case 'FileCode2':
+      return <FileCode2 className={className} />
+  }
+}
