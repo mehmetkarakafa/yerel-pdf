@@ -29,6 +29,9 @@ export interface ToolDef {
     | 'Edit3'
     | 'GitCompareArrows'
     | 'BookOpen'
+    | 'ScanText'
+    | 'Workflow'
+    | 'Wrench'
   accentBg: string
   accentText: string
 }
@@ -276,6 +279,44 @@ export const TOOLS: ToolDef[] = [
     iconName: 'BookOpen',
     accentBg: 'bg-sky-50 dark:bg-sky-950/50',
     accentText: 'text-sky-600 dark:text-sky-400',
+  },
+  {
+    id: 'ocr',
+    slug: 'ocr-pdf',
+    title: 'OCR PDF (Türkçe Metin Tanıma)',
+    shortDesc: 'Taranmış PDF ve görselleri aranabilir PDF veya kopyalanabilir metne dönüştür.',
+    category: 'iyilestir',
+    categoryLabel: 'İyileştir',
+    keywords: ['ocr', 'metin tanıma', 'taranmış', 'aranabilir', 'türkçe', 'resimden yazı'],
+    badge: 'AI / TR',
+    iconName: 'ScanText',
+    accentBg: 'bg-emerald-50 dark:bg-emerald-950/50',
+    accentText: 'text-emerald-600 dark:text-emerald-400',
+  },
+  {
+    id: 'workflow',
+    slug: 'is-akisi',
+    title: 'Görsel İş Akışı (Pipeline)',
+    shortDesc: 'Birleştir, filigran ekle, < 2 MB sıkıştır ve şifrele adımlarını zincirle; toplu çalıştır.',
+    category: 'duzenle',
+    categoryLabel: 'Düzenle',
+    keywords: ['iş akışı', 'workflow', 'pipeline', 'otomasyon', 'toplu', 'zincir'],
+    badge: 'Ücretsiz',
+    iconName: 'Workflow',
+    accentBg: 'bg-red-50 dark:bg-red-950/50',
+    accentText: 'text-red-600 dark:text-red-400',
+  },
+  {
+    id: 'repair',
+    slug: 'pdf-onar',
+    title: 'PDF Onar & Kurtar',
+    shortDesc: 'Açılmayan veya bozuk PDF dosyalarını yapısal veya derin görsel kurtarma ile onar.',
+    category: 'iyilestir',
+    categoryLabel: 'İyileştir',
+    keywords: ['onar', 'tamir', 'bozuk', 'kurtar', 'repair', 'açılmıyor'],
+    iconName: 'Wrench',
+    accentBg: 'bg-orange-50 dark:bg-orange-950/50',
+    accentText: 'text-orange-600 dark:text-orange-400',
   },
 ]
 

@@ -1,5 +1,11 @@
-import { FileText, Moon, Search, ShieldCheck, Sun } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Download, FileText, Moon, Search, ShieldCheck, Sun, WifiOff } from 'lucide-react'
 import { BRAND } from '../config/brand'
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
 
 interface NavbarProps {
   dark: boolean
@@ -9,6 +15,35 @@ interface NavbarProps {
 }
 
 export function Navbar({ dark, onToggleDark, onOpenSearch, onGoHome }: NavbarProps) {
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null)
+  const [offline, setOffline] = useState<boolean>(() => !navigator.onLine)
+
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault()
+      setInstallPrompt(e as BeforeInstallPromptEvent)
+    }
+    const onOnline = () => setOffline(false)
+    const onOffline = () => setOffline(true)
+    window.addEventListener('beforeinstallprompt', onBeforeInstall)
+    window.addEventListener('online', onOnline)
+    window.addEventListener('offline', onOffline)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall)
+      window.removeEventListener('online', onOnline)
+      window.removeEventListener('offline', onOffline)
+    }
+  }, [])
+
+  const handleInstall = async () => {
+    if (!installPrompt) return
+    await installPrompt.prompt()
+    const res = await installPrompt.userChoice
+    if (res.outcome === 'accepted') {
+      setInstallPrompt(null)
+    }
+  }
+
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-zinc-800 bg-white/90 dark:bg-[#14171D]/90 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -30,14 +65,35 @@ export function Navbar({ dark, onToggleDark, onOpenSearch, onGoHome }: NavbarPro
           </span>
         </button>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-medium"
-            title="Hiçbir dosya sunucuya yüklenmez. Tüm işlemler kendi cihazınızda yapılır."
-          >
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-            <span>{BRAND.shortTagline}</span>
-          </div>
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {offline ? (
+            <div
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 text-amber-700 dark:text-amber-300 text-xs font-medium"
+              title="İnternet bağlantısı yok, YerelPDF cihazınızda çevrimdışı çalışıyor."
+            >
+              <WifiOff className="w-3.5 h-3.5 shrink-0" />
+              <span>Çevrimdışı Hazır</span>
+            </div>
+          ) : (
+            <div
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-medium"
+              title="Hiçbir dosya sunucuya yüklenmez. Tüm işlemler kendi cihazınızda yapılır."
+            >
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>{BRAND.shortTagline}</span>
+            </div>
+          )}
+
+          {installPrompt && (
+            <button
+              type="button"
+              onClick={handleInstall}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Uygulama Kur
+            </button>
+          )}
 
           <button
             type="button"

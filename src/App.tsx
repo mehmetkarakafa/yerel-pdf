@@ -24,6 +24,9 @@ import { RedactTool } from './tools/RedactTool'
 import { EditTool } from './tools/EditTool'
 import { CompareTool } from './tools/CompareTool'
 import { NUpTool } from './tools/NUpTool'
+import { OcrTool } from './tools/OcrTool'
+import { WorkflowTool } from './tools/WorkflowTool'
+import { RepairTool } from './tools/RepairTool'
 
 function readSlugFromHash(): string | null {
   const hash = window.location.hash
@@ -218,6 +221,12 @@ export function App() {
         return <CompareTool {...props} />
       case 'nup':
         return <NUpTool {...props} />
+      case 'ocr':
+        return <OcrTool {...props} />
+      case 'workflow':
+        return <WorkflowTool {...props} />
+      case 'repair':
+        return <RepairTool {...props} />
       default:
         return null
     }

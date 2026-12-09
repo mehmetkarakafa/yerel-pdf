@@ -18,6 +18,9 @@ import {
   Edit3,
   GitCompareArrows,
   BookOpen,
+  ScanText,
+  Workflow,
+  Wrench,
 } from 'lucide-react'
 import type { ToolDef } from '../config/tools'
 
@@ -66,5 +69,11 @@ export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
       return <GitCompareArrows className={className} />
     case 'BookOpen':
       return <BookOpen className={className} />
+    case 'ScanText':
+      return <ScanText className={className} />
+    case 'Workflow':
+      return <Workflow className={className} />
+    case 'Wrench':
+      return <Wrench className={className} />
   }
 }
