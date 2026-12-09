@@ -21,6 +21,9 @@ import {
   ScanText,
   Workflow,
   Wrench,
+  FileType2,
+  Table2,
+  Globe,
 } from 'lucide-react'
 import type { ToolDef } from '../config/tools'
 
@@ -75,5 +78,11 @@ export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
       return <Workflow className={className} />
     case 'Wrench':
       return <Wrench className={className} />
+    case 'FileType2':
+      return <FileType2 className={className} />
+    case 'Table2':
+      return <Table2 className={className} />
+    case 'Globe':
+      return <Globe className={className} />
   }
 }

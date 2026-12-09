@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mehmetkarakafa.github.io/yerel-pdf/sitemap.xml

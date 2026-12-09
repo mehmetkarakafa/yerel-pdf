@@ -32,6 +32,9 @@ export interface ToolDef {
     | 'ScanText'
     | 'Workflow'
     | 'Wrench'
+    | 'FileType2'
+    | 'Table2'
+    | 'Globe'
   accentBg: string
   accentText: string
 }
@@ -317,6 +320,44 @@ export const TOOLS: ToolDef[] = [
     iconName: 'Wrench',
     accentBg: 'bg-orange-50 dark:bg-orange-950/50',
     accentText: 'text-orange-600 dark:text-orange-400',
+  },
+  {
+    id: 'word-to-pdf',
+    slug: 'word-pdf',
+    title: 'Word (.docx) → PDF',
+    shortDesc: 'Word belgelerini tarayıcıda önizle; doğrudan PDF indir veya vektör PDF yazdır.',
+    category: 'donustur',
+    categoryLabel: 'Dönüştür',
+    keywords: ['word', 'docx', 'belge', 'dönüştür', 'pdf yap'],
+    badge: 'Office',
+    iconName: 'FileType2',
+    accentBg: 'bg-blue-50 dark:bg-blue-950/50',
+    accentText: 'text-blue-600 dark:text-blue-400',
+  },
+  {
+    id: 'excel-to-pdf',
+    slug: 'excel-pdf',
+    title: 'Excel / CSV → PDF',
+    shortDesc: 'XLSX, XLS ve CSV tablolarını sayfa seçerek temiz A4 PDF tablolara çevir.',
+    category: 'donustur',
+    categoryLabel: 'Dönüştür',
+    keywords: ['excel', 'xlsx', 'xls', 'csv', 'tablo', 'dönüştür'],
+    badge: 'Office',
+    iconName: 'Table2',
+    accentBg: 'bg-emerald-50 dark:bg-emerald-950/50',
+    accentText: 'text-emerald-600 dark:text-emerald-400',
+  },
+  {
+    id: 'html-to-pdf',
+    slug: 'html-pdf',
+    title: 'HTML / Markdown → PDF',
+    shortDesc: 'HTML veya Markdown metnini canlı önizleme ile anında şık bir PDF belgesine dönüştür.',
+    category: 'donustur',
+    categoryLabel: 'Dönüştür',
+    keywords: ['html', 'markdown', 'md', 'web', 'kod', 'dönüştür'],
+    iconName: 'Globe',
+    accentBg: 'bg-indigo-50 dark:bg-indigo-950/50',
+    accentText: 'text-indigo-600 dark:text-indigo-400',
   },
 ]
 

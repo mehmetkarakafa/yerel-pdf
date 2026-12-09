@@ -27,6 +27,9 @@ import { NUpTool } from './tools/NUpTool'
 import { OcrTool } from './tools/OcrTool'
 import { WorkflowTool } from './tools/WorkflowTool'
 import { RepairTool } from './tools/RepairTool'
+import { WordToPdfTool } from './tools/WordToPdfTool'
+import { ExcelToPdfTool } from './tools/ExcelToPdfTool'
+import { HtmlToPdfTool } from './tools/HtmlToPdfTool'
 
 function readSlugFromHash(): string | null {
   const hash = window.location.hash
@@ -161,6 +164,17 @@ export function App() {
 
   const activeTool = activeSlug ? getToolBySlug(activeSlug) : undefined
 
+  useEffect(() => {
+    const defaultTitle = 'YerelPDF — %100 Ücretsiz & Gizlilik Odaklı PDF Stüdyosu'
+    const defaultDesc =
+      'Dosyaların cihazından hiç çıkmaz. Tarayıcıda %100 yerel ve ücretsiz PDF birleştirme, bölme, hedef boyut sıkıştırma, kimlik PDF, OCR ve daha fazlası.'
+    document.title = activeTool ? `${activeTool.title} | YerelPDF` : defaultTitle
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute('content', activeTool ? activeTool.shortDesc : defaultDesc)
+    }
+  }, [activeTool])
+
   const favoriteTools = useMemo(
     () => TOOLS.filter((t) => favorites.includes(t.id)),
     [favorites],
@@ -227,6 +241,12 @@ export function App() {
         return <WorkflowTool {...props} />
       case 'repair':
         return <RepairTool {...props} />
+      case 'word-to-pdf':
+        return <WordToPdfTool {...props} />
+      case 'excel-to-pdf':
+        return <ExcelToPdfTool {...props} />
+      case 'html-to-pdf':
+        return <HtmlToPdfTool {...props} />
       default:
         return null
     }
