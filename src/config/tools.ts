@@ -35,6 +35,11 @@ export interface ToolDef {
     | 'FileType2'
     | 'Table2'
     | 'Globe'
+    | 'ClipboardEdit'
+    | 'FileText'
+    | 'ImageDown'
+    | 'Camera'
+    | 'Archive'
   accentBg: string
   accentText: string
 }
@@ -358,6 +363,70 @@ export const TOOLS: ToolDef[] = [
     iconName: 'Globe',
     accentBg: 'bg-indigo-50 dark:bg-indigo-950/50',
     accentText: 'text-indigo-600 dark:text-indigo-400',
+  },
+  {
+    id: 'form-fill',
+    slug: 'pdf-form',
+    title: 'PDF Form Doldur',
+    shortDesc: 'PDF içindeki form alanlarını, onay kutularını ve listeleri doldur; istersen tek tıkla kilitle.',
+    category: 'duzenle',
+    categoryLabel: 'Düzenle',
+    keywords: ['form', 'acroform', 'doldur', 'onay kutusu', 'flatten', 'resmi'],
+    badge: 'Form',
+    iconName: 'ClipboardEdit',
+    accentBg: 'bg-sky-50 dark:bg-sky-950/50',
+    accentText: 'text-sky-600 dark:text-sky-400',
+  },
+  {
+    id: 'pdf-to-word',
+    slug: 'pdf-word',
+    title: 'PDF → Word (.docx)',
+    shortDesc: 'PDF içindeki metinleri sayfa yapısını koruyarak düzenlenebilir gerçek Word (.docx) dosyasına aktar.',
+    category: 'donustur',
+    categoryLabel: 'Dönüştür',
+    keywords: ['pdf', 'word', 'docx', 'dönüştür', 'metin', 'office'],
+    badge: 'Office',
+    iconName: 'FileText',
+    accentBg: 'bg-blue-50 dark:bg-blue-950/50',
+    accentText: 'text-blue-600 dark:text-blue-400',
+  },
+  {
+    id: 'extract-images',
+    slug: 'gorsel-ayikla',
+    title: 'PDF’den Görsel Ayıkla',
+    shortDesc: 'PDF içine gömülü orijinal fotoğraf ve grafikleri doğrudan ayıkla, tekli veya ZIP olarak indir.',
+    category: 'donustur',
+    categoryLabel: 'Dönüştür',
+    keywords: ['görsel', 'resim', 'fotoğraf', 'ayıkla', 'çıkar', 'extract', 'zip'],
+    iconName: 'ImageDown',
+    accentBg: 'bg-pink-50 dark:bg-pink-950/50',
+    accentText: 'text-pink-600 dark:text-pink-400',
+  },
+  {
+    id: 'scan-to-pdf',
+    slug: 'pdf-tara',
+    title: 'Belge Tara (Kamera → PDF)',
+    shortDesc: 'Kameradan belge çek, netleştirme veya siyah-beyaz tarama filtresi uygula ve tek A4 PDF üret.',
+    category: 'donustur',
+    categoryLabel: 'Dönüştür',
+    keywords: ['tara', 'kamera', 'tarayıcı', 'scan', 'webcam', 'belge', 'fotokopi'],
+    badge: 'Kamera',
+    iconName: 'Camera',
+    accentBg: 'bg-amber-50 dark:bg-amber-950/50',
+    accentText: 'text-amber-600 dark:text-amber-400',
+  },
+  {
+    id: 'pdf-a',
+    slug: 'pdf-pdfa',
+    title: 'PDF → PDF/A (Arşiv)',
+    shortDesc: 'Belgelerini uzun süreli resmi saklama için PDF/A-1b XMP arşiv uyumlu formata dönüştür.',
+    category: 'iyilestir',
+    categoryLabel: 'İyileştir',
+    keywords: ['pdfa', 'pdf/a', 'arşiv', 'iso', 'resmi', 'xmp', 'saklama'],
+    badge: 'Arşiv',
+    iconName: 'Archive',
+    accentBg: 'bg-teal-50 dark:bg-teal-950/50',
+    accentText: 'text-teal-600 dark:text-teal-400',
   },
 ]
 

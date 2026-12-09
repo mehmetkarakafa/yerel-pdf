@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search, X, ArrowRight } from 'lucide-react'
 import { TOOLS, type ToolDef } from '../config/tools'
+import { getToolText, UI_TEXT, useLang } from '../config/i18n'
 import { ToolIcon } from './ToolIcon'
 
 interface CommandSearchProps {
@@ -10,6 +11,8 @@ interface CommandSearchProps {
 }
 
 export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
+  const { lang } = useLang()
+  const ui = UI_TEXT[lang]
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -23,16 +26,22 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
   }, [open])
 
   const results: ToolDef[] = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase('tr-TR')
+    const locale = lang === 'tr' ? 'tr-TR' : 'en-US'
+    const q = query.trim().toLocaleLowerCase(locale)
     if (!q) return TOOLS
-    return TOOLS.filter(
-      (t) =>
-        t.title.toLocaleLowerCase('tr-TR').includes(q) ||
-        t.shortDesc.toLocaleLowerCase('tr-TR').includes(q) ||
-        t.categoryLabel.toLocaleLowerCase('tr-TR').includes(q) ||
-        t.keywords.some((k) => k.toLocaleLowerCase('tr-TR').includes(q)),
-    )
-  }, [query])
+    return TOOLS.filter((t) => {
+      const trText = t
+      const locText = getToolText(t, lang)
+      return (
+        locText.title.toLocaleLowerCase(locale).includes(q) ||
+        locText.shortDesc.toLocaleLowerCase(locale).includes(q) ||
+        locText.categoryLabel.toLocaleLowerCase(locale).includes(q) ||
+        locText.keywords.some((k) => k.toLocaleLowerCase(locale).includes(q)) ||
+        trText.title.toLocaleLowerCase('tr-TR').includes(q) ||
+        trText.keywords.some((k) => k.toLocaleLowerCase('tr-TR').includes(q))
+      )
+    })
+  }, [query, lang])
 
   useEffect(() => {
     setActiveIndex(0)
@@ -74,7 +83,7 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Araç ara (örn: birleştir, 2 mb, kimlik, filigran, markdown)..."
+            placeholder={ui.searchPlaceholderLong}
             className="w-full bg-transparent text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none text-sm sm:text-base"
           />
           <button
@@ -89,11 +98,12 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
         <div className="max-h-80 overflow-y-auto p-2">
           {results.length === 0 ? (
             <div className="py-10 text-center text-sm text-stone-500 dark:text-zinc-400">
-              Aramanızla eşleşen araç bulunamadı.
+              {ui.searchNoResults}
             </div>
           ) : (
             results.map((tool, idx) => {
               const active = idx === activeIndex
+              const tText = getToolText(tool, lang)
               return (
                 <button
                   key={tool.id}
@@ -116,7 +126,7 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm truncate">{tool.title}</span>
+                      <span className="font-semibold text-sm truncate">{tText.title}</span>
                       {tool.badge && (
                         <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-stone-200/80 dark:bg-zinc-700 text-stone-700 dark:text-zinc-200">
                           {tool.badge}
@@ -124,7 +134,7 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
                       )}
                     </div>
                     <p className="text-xs text-stone-500 dark:text-zinc-400 truncate">
-                      {tool.shortDesc}
+                      {tText.shortDesc}
                     </p>
                   </div>
                   <ArrowRight className={`w-4 h-4 shrink-0 ${active ? 'text-red-600' : 'text-stone-300 dark:text-zinc-600'}`} />
@@ -135,8 +145,8 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
         </div>
 
         <div className="px-4 py-2 border-t border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900/60 flex items-center justify-between text-[11px] text-stone-500 dark:text-zinc-400">
-          <span>↑↓ Gezin · Enter Seç · Esc Kapat</span>
-          <span>{TOOLS.length} Yerel Araç</span>
+          <span>{ui.searchNavigateHint}</span>
+          <span>{ui.searchToolsCountLabel(TOOLS.length)}</span>
         </div>
       </div>
     </div>

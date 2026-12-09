@@ -6,11 +6,11 @@ YerelPDF, belgelerinizi hiçbir üçüncü taraf sunucuya yüklemeden doğrudan 
 
 ## Öne Çıkan Özellikler
 - **%100 Cihaz İçi İşlem (Zero-Upload):** Belgeleriniz bilgisayarınızdan veya telefonunuzdan asla çıkmaz.
-- **25 Ücretsiz Araç:** Birleştirme, bölme, hedef boyuta sıkıştırma, kimlik PDF, şifreleme, imza, gerçek karartma, OCR, iş akışı ve Office dönüşümleri.
-- **Çevrimdışı PWA:** Chrome/Edge veya mobilden uygulama gibi kurulabilir, internet kesilse de çalışır.
+- **30 Ücretsiz Araç:** Birleştirme, bölme, hedef boyuta sıkıştırma, kimlik PDF, şifreleme, imza, gerçek karartma, OCR, form doldurma, iş akışı, PDF/A ve Office dönüşümleri.
+- **Çevrimdışı PWA & Çift Dil (TR/EN):** Chrome/Edge veya mobilden uygulama gibi kurulabilir; tek tıkla Türkçe / İngilizce arayüz desteği sunar.
 - **Hızlı UX:** `Ctrl+K` anında arama, favori araç sabitleme ve Karanlık/Aydınlık tema.
 
-## Tüm 25 Araç
+## Tüm 30 Araç
 1. **PDF Birleştir**
 2. **PDF Böl & Ayıkla** (tek PDF veya ayrı dosyalar ZIP)
 3. **Sayfa Düzenle & Döndür**
@@ -36,6 +36,11 @@ YerelPDF, belgelerinizi hiçbir üçüncü taraf sunucuya yüklemeden doğrudan 
 23. **Word (.docx) → PDF**
 24. **Excel / CSV → PDF** (`XLSX`, `XLS`, `CSV`)
 25. **HTML / Markdown → PDF** (canlı önizleme + vektör yazdırma)
+26. **PDF Form Doldur** (AcroForm alanları, onay kutuları, listeler & tek tıkla flatten)
+27. **PDF → Word (.docx)** (sayfa düzeni & UTF-8 Türkçe uyumlu gerçek OpenXML `.docx`)
+28. **PDF’den Görsel Ayıkla** (gömülü fotoğraf ve grafikleri tekli PNG veya ZIP olarak çıkar)
+29. **Belge Tara (Kamera → PDF)** (web kamerası veya mobil kamera + netleştirme/S-B tarama filtresi)
+30. **PDF → PDF/A (Arşiv)** (ISO PDF/A-1b XMP arşiv üst verisi & şeffaflık temizleme)
 
 ## Teknoloji Yığını
 - **Arayüz:** React 19, TypeScript, Vite 6, Tailwind CSS v4, Lucide Icons, `vite-plugin-pwa`

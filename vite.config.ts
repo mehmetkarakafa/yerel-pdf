@@ -49,4 +49,21 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['pdfjs-dist'],
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('@cantoo/pdf-lib')) return 'vendor-cantoo'
+          if (id.includes('pdf-lib')) return 'vendor-pdflib'
+          if (id.includes('pdfjs-dist')) return 'vendor-pdfjs'
+          if (id.includes('jszip')) return 'vendor-jszip'
+          if (id.includes('mammoth')) return 'vendor-mammoth'
+          if (id.includes('xlsx')) return 'vendor-xlsx'
+          if (id.includes('tesseract.js')) return 'vendor-tesseract'
+          if (id.includes('react') || id.includes('lucide-react')) return 'vendor-react'
+        },
+      },
+    },
+  },
 })

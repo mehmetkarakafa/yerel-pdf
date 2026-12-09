@@ -24,6 +24,11 @@ import {
   FileType2,
   Table2,
   Globe,
+  ClipboardEdit,
+  FileText,
+  ImageDown,
+  Camera,
+  Archive,
 } from 'lucide-react'
 import type { ToolDef } from '../config/tools'
 
@@ -84,5 +89,15 @@ export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
       return <Table2 className={className} />
     case 'Globe':
       return <Globe className={className} />
+    case 'ClipboardEdit':
+      return <ClipboardEdit className={className} />
+    case 'FileText':
+      return <FileText className={className} />
+    case 'ImageDown':
+      return <ImageDown className={className} />
+    case 'Camera':
+      return <Camera className={className} />
+    case 'Archive':
+      return <Archive className={className} />
   }
 }
