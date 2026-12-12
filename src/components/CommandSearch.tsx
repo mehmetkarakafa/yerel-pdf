@@ -104,7 +104,6 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
             results.map((tool, idx) => {
               const active = idx === activeIndex
               const tText = getToolText(tool, lang)
-              const toolIndex = String(TOOLS.findIndex((x) => x.id === tool.id) + 1).padStart(2, '0')
               return (
                 <button
                   key={tool.id}
@@ -114,25 +113,24 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
                     onSelect(tool.slug)
                     onClose()
                   }}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-left transition-colors duration-150 cursor-pointer ${
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors duration-150 cursor-pointer ${
                     active
                       ? 'bg-[var(--accent-soft)] text-[var(--ink-primary)]'
                       : 'hover:bg-[var(--paper-raised)]/60 text-[var(--ink-secondary)]'
                   }`}
                 >
-                  <span className="w-8 h-8 rounded-[8px] border border-[var(--paper-hairline)] bg-[var(--paper-bg)] text-[var(--ink-secondary)] flex items-center justify-center shrink-0">
-                    <ToolIcon name={tool.iconName} className="w-4 h-4" strokeWidth={1.5} />
+                  <span
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${tool.accentBg} ${tool.accentText}`}
+                  >
+                    <ToolIcon name={tool.iconName} className="w-4 h-4" strokeWidth={1.8} />
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-mono-meta text-[var(--ink-muted)]">
-                        {toolIndex}
-                      </span>
-                      <span className="font-medium text-sm text-[var(--ink-primary)] truncate">
+                      <span className="font-semibold text-sm text-[var(--ink-primary)] truncate">
                         {tText.title}
                       </span>
                       {tool.badge && (
-                        <span className="px-1.5 py-0.5 text-[10px] font-mono-meta rounded-[4px] bg-[var(--paper-raised)] text-[var(--ink-secondary)]">
+                        <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">
                           {tool.badge}
                         </span>
                       )}

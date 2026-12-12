@@ -29,29 +29,26 @@ export function ToolLayout({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 h-8 px-3 rounded-[8px] border border-[var(--paper-hairline-strong)] bg-[var(--paper-surface)] hover:bg-[var(--paper-raised)] text-xs font-medium text-[var(--ink-primary)] transition-colors duration-150 cursor-pointer"
+          className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[var(--paper-hairline-strong)] bg-[var(--paper-surface)] hover:bg-[var(--paper-raised)] text-xs font-medium text-[var(--ink-primary)] transition-colors duration-150 cursor-pointer"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-[var(--ink-secondary)]" strokeWidth={1.5} />
+          <ArrowLeft className="w-3.5 h-3.5 text-[var(--ink-secondary)]" strokeWidth={1.6} />
           <span>{ui.allTools}</span>
         </button>
-
-        <div className="inline-flex items-center gap-2 text-xs font-mono-meta text-[var(--ink-muted)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-          <span>{ui.localProcessingBadge}</span>
-        </div>
       </div>
 
       <div className="flex items-start gap-4 pb-6 mb-6 border-b border-[var(--paper-hairline)]">
-        <div className="w-11 h-11 rounded-[10px] border border-[var(--paper-hairline-strong)] bg-[var(--paper-surface)] text-[var(--ink-secondary)] flex items-center justify-center shrink-0">
-          <ToolIcon name={tool.iconName} className="w-5 h-5" strokeWidth={1.5} />
+        <div
+          className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${tool.accentBg} ${tool.accentText}`}
+        >
+          <ToolIcon name={tool.iconName} className="w-6 h-6" strokeWidth={1.8} />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[var(--ink-primary)] leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink-primary)] leading-tight">
               {tText.title}
             </h1>
             {tool.badge && (
-              <span className="px-2 py-0.5 text-[11px] font-mono-meta rounded-[5px] bg-[var(--paper-raised)] border border-[var(--paper-hairline)] text-[var(--ink-secondary)]">
+              <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">
                 {tool.badge}
               </span>
             )}

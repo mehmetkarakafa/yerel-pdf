@@ -52,7 +52,7 @@ export function Dropzone({
           inputRef.current?.click()
         }
       }}
-      className={`group rounded-[14px] border border-dashed transition-[background-color,border-color] duration-150 cursor-pointer text-center ${
+      className={`group rounded-2xl border-2 border-dashed transition-[background-color,border-color] duration-150 cursor-pointer text-center ${
         compact ? 'p-6' : 'p-10 sm:p-12'
       } ${
         dragging
@@ -85,8 +85,8 @@ export function Dropzone({
           {buttonLabel}
         </span>
 
-        <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-mono-meta text-[var(--ink-muted)]">
-          <Lock className="w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={1.5} />
+        <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+          <Lock className="w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={1.6} />
           Sunucuya yüklenmez — doğrudan tarayıcınızda işlenir
         </span>
       </div>

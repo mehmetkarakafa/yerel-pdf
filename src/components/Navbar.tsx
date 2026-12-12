@@ -19,22 +19,15 @@ export function Navbar({ dark, onToggleDark, onOpenSearch, onGoHome }: NavbarPro
   const { lang, toggleLang } = useLang()
   const t = UI_TEXT[lang]
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null)
-  const [offline, setOffline] = useState<boolean>(() => !navigator.onLine)
 
   useEffect(() => {
     const onBeforeInstall = (e: Event) => {
       e.preventDefault()
       setInstallPrompt(e as BeforeInstallPromptEvent)
     }
-    const onOnline = () => setOffline(false)
-    const onOffline = () => setOffline(true)
     window.addEventListener('beforeinstallprompt', onBeforeInstall)
-    window.addEventListener('online', onOnline)
-    window.addEventListener('offline', onOffline)
     return () => {
       window.removeEventListener('beforeinstallprompt', onBeforeInstall)
-      window.removeEventListener('online', onOnline)
-      window.removeEventListener('offline', onOffline)
     }
   }, [])
 
@@ -48,38 +41,22 @@ export function Navbar({ dark, onToggleDark, onOpenSearch, onGoHome }: NavbarPro
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--paper-hairline)] bg-[var(--paper-bg)]/95 backdrop-blur-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b border-[var(--paper-hairline)] bg-[var(--paper-surface)]/95 backdrop-blur-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={onGoHome}
           className="flex items-center gap-2.5 text-left cursor-pointer group"
         >
-          <span className="w-8 h-8 rounded-[8px] bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center transition-colors duration-150 group-hover:bg-[var(--accent-hover)]">
-            <FileText className="w-4 h-4" strokeWidth={1.6} />
+          <span className="w-8 h-8 rounded-[9px] bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center transition-colors duration-150 group-hover:bg-[var(--accent-hover)]">
+            <FileText className="w-4 h-4" strokeWidth={1.8} />
           </span>
-          <span className="flex items-baseline gap-2.5">
-            <span className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
-              {BRAND.name}
-            </span>
-            <span className="text-xs text-[var(--ink-muted)] hidden sm:inline">
-              {t.brandSubtitle}
-            </span>
+          <span className="text-[17px] font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
+            {BRAND.name}
           </span>
         </button>
 
         <div className="flex items-center gap-2">
-          <div
-            className="hidden md:flex items-center gap-2 px-2.5 py-1 text-xs text-[var(--ink-secondary)] font-mono-meta"
-            title={offline ? t.offlineTitle : t.zeroUploadTitle}
-          >
-            <span
-              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                offline ? 'bg-amber-600 dark:bg-amber-400' : 'bg-[var(--accent)]'
-              }`}
-            />
-            <span>{offline ? t.offlineReady : t.brandShortTagline}</span>
-          </div>
 
           {installPrompt && (
             <button
