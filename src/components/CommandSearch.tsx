@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Search, X, ArrowRight } from 'lucide-react'
+import { ArrowRight, Search, X } from 'lucide-react'
 import { TOOLS, type ToolDef } from '../config/tools'
 import { getToolText, UI_TEXT, useLang } from '../config/i18n'
 import { ToolIcon } from './ToolIcon'
@@ -68,42 +68,43 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/45 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-stone-200 dark:border-zinc-700 bg-white dark:bg-[#181B22] shadow-2xl overflow-hidden"
+        className="w-full max-w-xl rounded-[16px] border border-[var(--paper-hairline-strong)] bg-[var(--paper-surface)] shadow-xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stone-200 dark:border-zinc-800">
-          <Search className="w-5 h-5 text-stone-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-[var(--paper-hairline)]">
+          <Search className="w-4 h-4 text-[var(--ink-muted)] shrink-0" strokeWidth={1.5} />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={ui.searchPlaceholderLong}
-            className="w-full bg-transparent text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none text-sm sm:text-base"
+            className="w-full bg-transparent text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none text-sm"
           />
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-md text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer"
+            className="p-1 rounded-[6px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
         <div className="max-h-80 overflow-y-auto p-2">
           {results.length === 0 ? (
-            <div className="py-10 text-center text-sm text-stone-500 dark:text-zinc-400">
+            <div className="py-10 text-center text-sm text-[var(--ink-muted)]">
               {ui.searchNoResults}
             </div>
           ) : (
             results.map((tool, idx) => {
               const active = idx === activeIndex
               const tText = getToolText(tool, lang)
+              const toolIndex = String(TOOLS.findIndex((x) => x.id === tool.id) + 1).padStart(2, '0')
               return (
                 <button
                   key={tool.id}
@@ -113,38 +114,46 @@ export function CommandSearch({ open, onClose, onSelect }: CommandSearchProps) {
                     onSelect(tool.slug)
                     onClose()
                   }}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-left transition-colors duration-150 cursor-pointer ${
                     active
-                      ? 'bg-red-50 dark:bg-red-950/40 text-stone-900 dark:text-white'
-                      : 'hover:bg-stone-50 dark:hover:bg-zinc-800/50 text-stone-700 dark:text-zinc-300'
+                      ? 'bg-[var(--accent-soft)] text-[var(--ink-primary)]'
+                      : 'hover:bg-[var(--paper-raised)]/60 text-[var(--ink-secondary)]'
                   }`}
                 >
-                  <span
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${tool.accentBg} ${tool.accentText}`}
-                  >
-                    <ToolIcon name={tool.iconName} className="w-4 h-4" />
+                  <span className="w-8 h-8 rounded-[8px] border border-[var(--paper-hairline)] bg-[var(--paper-bg)] text-[var(--ink-secondary)] flex items-center justify-center shrink-0">
+                    <ToolIcon name={tool.iconName} className="w-4 h-4" strokeWidth={1.5} />
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm truncate">{tText.title}</span>
+                      <span className="text-[11px] font-mono-meta text-[var(--ink-muted)]">
+                        {toolIndex}
+                      </span>
+                      <span className="font-medium text-sm text-[var(--ink-primary)] truncate">
+                        {tText.title}
+                      </span>
                       {tool.badge && (
-                        <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-stone-200/80 dark:bg-zinc-700 text-stone-700 dark:text-zinc-200">
+                        <span className="px-1.5 py-0.5 text-[10px] font-mono-meta rounded-[4px] bg-[var(--paper-raised)] text-[var(--ink-secondary)]">
                           {tool.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-stone-500 dark:text-zinc-400 truncate">
+                    <p className="text-xs text-[var(--ink-muted)] truncate">
                       {tText.shortDesc}
                     </p>
                   </div>
-                  <ArrowRight className={`w-4 h-4 shrink-0 ${active ? 'text-red-600' : 'text-stone-300 dark:text-zinc-600'}`} />
+                  <ArrowRight
+                    className={`w-4 h-4 shrink-0 ${
+                      active ? 'text-[var(--accent)]' : 'text-[var(--ink-muted)]/40'
+                    }`}
+                    strokeWidth={1.5}
+                  />
                 </button>
               )
             })
           )}
         </div>
 
-        <div className="px-4 py-2 border-t border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900/60 flex items-center justify-between text-[11px] text-stone-500 dark:text-zinc-400">
+        <div className="px-4 py-2 border-t border-[var(--paper-hairline)] bg-[var(--paper-bg)] flex items-center justify-between text-[11px] font-mono-meta text-[var(--ink-muted)]">
           <span>{ui.searchNavigateHint}</span>
           <span>{ui.searchToolsCountLabel(TOOLS.length)}</span>
         </div>

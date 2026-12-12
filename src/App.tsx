@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Search, ShieldCheck, Star, Zap } from 'lucide-react'
+import { ArrowRight, FileText, Search, Star } from 'lucide-react'
 import { Navbar } from './components/Navbar'
 import { CommandSearch } from './components/CommandSearch'
 import { ToolIcon } from './components/ToolIcon'
@@ -51,6 +51,10 @@ function readSlugFromHash(): string | null {
   return m ? m[1] : null
 }
 
+const TOOL_INDEX_MAP = new Map<string, string>(
+  TOOLS.map((t, idx) => [t.id, String(idx + 1).padStart(2, '0')]),
+)
+
 function ToolCard({
   tool,
   lang,
@@ -66,6 +70,7 @@ function ToolCard({
 }) {
   const ui = UI_TEXT[lang]
   const tText = getToolText(tool, lang)
+  const indexNum = TOOL_INDEX_MAP.get(tool.id) ?? '00'
 
   return (
     <div
@@ -78,19 +83,22 @@ function ToolCard({
           onOpen(tool.slug)
         }
       }}
-      className="group relative rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#181B22] p-5 hover:border-red-400/80 dark:hover:border-red-500/70 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+      className="group rounded-[12px] border border-[var(--paper-hairline)] bg-[var(--paper-surface)] p-5 hover:border-[var(--accent)] hover:bg-[var(--paper-surface)] transition-[background-color,border-color] duration-150 cursor-pointer flex flex-col justify-between text-left"
     >
       <div>
-        <div className="flex items-start justify-between gap-2 mb-3.5">
-          <span
-            className={`w-11 h-11 rounded-xl flex items-center justify-center ${tool.accentBg} ${tool.accentText} group-hover:scale-105 transition-transform`}
-          >
-            <ToolIcon name={tool.iconName} className="w-5 h-5" />
-          </span>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2.5">
+            <span className="text-[11px] font-mono-meta text-[var(--ink-muted)]">
+              {indexNum}
+            </span>
+            <span className="text-[var(--ink-secondary)] group-hover:text-[var(--accent)] transition-colors duration-150">
+              <ToolIcon name={tool.iconName} className="w-[18px] h-[18px]" strokeWidth={1.5} />
+            </span>
+          </div>
 
           <div className="flex items-center gap-1.5">
             {tool.badge && (
-              <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-200/70 dark:border-red-900/60">
+              <span className="px-1.5 py-0.5 text-[10px] font-mono-meta rounded-[5px] bg-[var(--paper-raised)] text-[var(--ink-secondary)]">
                 {tool.badge}
               </span>
             )}
@@ -102,21 +110,24 @@ function ToolCard({
               }}
               aria-label={isFav ? ui.removeFavorite : ui.addFavorite}
               title={isFav ? ui.removeFavorite : ui.addFavoriteTitle}
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+              className={`p-1 rounded-[6px] transition-colors duration-150 cursor-pointer ${
                 isFav
-                  ? 'text-amber-500 bg-amber-50 dark:bg-amber-950/40'
-                  : 'text-stone-300 dark:text-zinc-600 hover:text-amber-500 hover:bg-stone-100 dark:hover:bg-zinc-800'
+                  ? 'text-amber-600 dark:text-amber-400'
+                  : 'text-[var(--ink-muted)]/50 hover:text-[var(--ink-primary)]'
               }`}
             >
-              <Star className={`w-4 h-4 ${isFav ? 'fill-amber-400' : ''}`} />
+              <Star
+                className={`w-3.5 h-3.5 ${isFav ? 'fill-amber-500 dark:fill-amber-400' : ''}`}
+                strokeWidth={1.5}
+              />
             </button>
           </div>
         </div>
 
-        <h3 className="text-base font-bold text-stone-900 dark:text-stone-100 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+        <h3 className="text-[15px] font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent)] transition-colors duration-150 leading-snug">
           {tText.title}
         </h3>
-        <p className="mt-1.5 text-xs sm:text-sm text-stone-500 dark:text-zinc-400 leading-relaxed">
+        <p className="mt-1.5 text-[13px] text-[var(--ink-secondary)] leading-relaxed">
           {tText.shortDesc}
         </p>
       </div>
@@ -202,6 +213,20 @@ export function App() {
       metaDesc.setAttribute('content', loc ? loc.shortDesc : ui.defaultDocDesc)
     }
   }, [activeTool, lang, ui.defaultDocTitle, ui.defaultDocDesc])
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<'hepsi' | ToolCategory, number> = {
+      hepsi: TOOLS.length,
+      duzenle: 0,
+      iyilestir: 0,
+      donustur: 0,
+      gizlilik: 0,
+    }
+    for (const t of TOOLS) {
+      counts[t.category] += 1
+    }
+    return counts
+  }, [])
 
   const favoriteTools = useMemo(
     () => TOOLS.filter((t) => favorites.includes(t.id)),
@@ -296,6 +321,19 @@ export function App() {
     }
   }
 
+  const workbenchSteps =
+    lang === 'tr'
+      ? [
+          { num: '01', label: 'Birleştir', detail: '2 belge → tek PDF', slug: 'birlestir' },
+          { num: '02', label: 'Sansürle', detail: 'Hassas alan gizle', slug: 'sansurle' },
+          { num: '03', label: 'Sıkıştır', detail: 'Hedef < 2 MB', slug: 'sikistir' },
+        ]
+      : [
+          { num: '01', label: 'Merge', detail: '2 files → 1 PDF', slug: 'birlestir' },
+          { num: '02', label: 'Redact', detail: 'Mask private fields', slug: 'sansurle' },
+          { num: '03', label: 'Compress', detail: 'Target < 2 MB', slug: 'sikistir' },
+        ]
+
   return (
     <LangContext.Provider
       value={{
@@ -316,42 +354,141 @@ export function App() {
           {activeTool ? (
             renderToolView(activeTool)
           ) : (
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
-              <section className="text-center max-w-3xl mx-auto space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>{ui.heroBadge}</span>
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-12 space-y-12 animate-craft-rise">
+              {/* Asymmetric Editorial Hero */}
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="flex items-center gap-2 text-xs font-mono-meta text-[var(--ink-muted)]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                    <span>
+                      {ui.heroBadge} · {ui.searchToolsCountLabel(TOOLS.length)}
+                    </span>
+                  </div>
+
+                  <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[52px] font-normal tracking-[-0.025em] text-[var(--ink-primary)] leading-[1.06]">
+                    {ui.heroTitle}
+                  </h1>
+
+                  <p className="text-base text-[var(--ink-secondary)] max-w-[34rem] leading-relaxed">
+                    {ui.heroSubtitle}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => openTool('birlestir')}
+                      className="inline-flex items-center gap-2 h-11 px-5 rounded-[10px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-medium transition-colors duration-150 cursor-pointer"
+                    >
+                      <span>{lang === 'tr' ? 'PDF Birleştir' : 'Merge PDF'}</span>
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openTool('kimlik-pdf')}
+                      className="inline-flex items-center gap-2 h-11 px-4 rounded-[10px] border border-[var(--paper-hairline-strong)] bg-[var(--paper-surface)] hover:bg-[var(--paper-raised)] text-[var(--ink-primary)] text-sm font-medium transition-colors duration-150 cursor-pointer"
+                    >
+                      <span>{lang === 'tr' ? 'Kimlik PDF' : 'ID Card PDF'}</span>
+                    </button>
+                  </div>
+
+                  <div className="pt-2 max-w-lg">
+                    <div className="relative flex items-center h-11 rounded-[10px] border border-[var(--paper-hairline-strong)] bg-[var(--paper-surface)] focus-within:border-[var(--accent)] transition-colors duration-150">
+                      <Search
+                        className="w-4 h-4 text-[var(--ink-muted)] ml-3.5 shrink-0"
+                        strokeWidth={1.5}
+                      />
+                      <input
+                        type="text"
+                        value={inlineQuery}
+                        onChange={(e) => setInlineQuery(e.target.value)}
+                        placeholder={ui.inlineSearchPlaceholder}
+                        className="w-full h-full px-3 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                      />
+                      <kbd className="hidden sm:inline-block mr-2.5 px-1.5 py-0.5 text-[10px] font-mono-meta rounded-[5px] bg-[var(--paper-bg)] border border-[var(--paper-hairline)] text-[var(--ink-muted)] shrink-0">
+                        Ctrl+K
+                      </kbd>
+                    </div>
+                  </div>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100 leading-[1.15]">
-                  {ui.heroTitle}
-                </h1>
-
-                <p className="text-sm sm:text-lg text-stone-600 dark:text-zinc-400">
-                  {ui.heroSubtitle}
-                </p>
-
-                <div className="pt-2 max-w-xl mx-auto">
+                {/* Layered Archival Document Desk Preview */}
+                <div className="lg:col-span-5">
                   <div className="relative">
-                    <Search className="w-4 h-4 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={inlineQuery}
-                      onChange={(e) => setInlineQuery(e.target.value)}
-                      placeholder={ui.inlineSearchPlaceholder}
-                      className="w-full pl-11 pr-4 py-3 rounded-2xl border border-stone-200 dark:border-zinc-700 bg-white dark:bg-[#181B22] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 shadow-xs focus:outline-none focus:border-red-500"
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-x-2 translate-y-2 rounded-[14px] border border-[var(--paper-hairline)] bg-[var(--paper-raised)]/60"
                     />
+                    <div className="relative rounded-[14px] border border-[var(--paper-hairline-strong)] bg-[var(--paper-surface)] p-5 space-y-4">
+                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--paper-hairline)]">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <FileText
+                            className="w-4 h-4 text-[var(--ink-secondary)] shrink-0"
+                            strokeWidth={1.5}
+                          />
+                          <span className="font-mono-meta text-xs text-[var(--ink-primary)] truncate">
+                            sozlesme_2026.pdf
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0 text-[11px] font-mono-meta text-[var(--ink-muted)]">
+                          <span>{lang === 'tr' ? '4 sayfa' : '4 pages'}</span>
+                          <span className="inline-flex items-center gap-1 text-[var(--accent)]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                            {lang === 'tr' ? '0 KB ağ' : '0 KB net'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        {workbenchSteps.map((step) => (
+                          <button
+                            key={step.num}
+                            type="button"
+                            onClick={() => openTool(step.slug)}
+                            className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[9px] border border-[var(--paper-hairline)] bg-[var(--paper-bg)]/60 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] text-left transition-colors duration-150 cursor-pointer group"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span className="font-mono-meta text-[11px] text-[var(--ink-muted)]">
+                                {step.num}
+                              </span>
+                              <span className="text-sm font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
+                                {step.label}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <span className="text-xs font-mono-meta text-[var(--ink-muted)]">
+                                {step.detail}
+                              </span>
+                              <ArrowRight
+                                className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:text-[var(--accent)] transition-colors duration-150"
+                                strokeWidth={1.5}
+                              />
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="pt-2 border-t border-[var(--paper-hairline)] flex items-center justify-between text-[11px] font-mono-meta text-[var(--ink-muted)]">
+                        <span>{lang === 'tr' ? 'Yerel RAM' : 'Local RAM'}</span>
+                        <span>{lang === 'tr' ? 'Çevrimdışı PWA' : 'Offline PWA'}</span>
+                        <span>{lang === 'tr' ? 'Reklamsız' : 'Ad-free'}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </section>
 
+              {/* Pinned Favorites */}
               {favoriteTools.length > 0 && !inlineQuery.trim() && (
-                <section className="space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-bold text-stone-800 dark:text-stone-200">
-                    <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
+                <section className="space-y-4">
+                  <div className="flex items-center gap-2 text-sm font-medium text-[var(--ink-primary)]">
+                    <Star
+                      className="w-4 h-4 text-amber-600 dark:text-amber-400 fill-amber-500 dark:fill-amber-400"
+                      strokeWidth={1.5}
+                    />
                     <span>{ui.pinnedTools}</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {favoriteTools.map((tool) => (
                       <ToolCard
                         key={`fav-${tool.id}`}
@@ -366,9 +503,10 @@ export function App() {
                 </section>
               )}
 
+              {/* Indexed Tool Directory */}
               <section className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--paper-hairline)]">
+                  <div className="flex flex-wrap items-center gap-1 -mb-px">
                     {(Object.keys(catLabels) as ('hepsi' | ToolCategory)[]).map((cat) => {
                       const active = category === cat
                       return (
@@ -376,30 +514,32 @@ export function App() {
                           key={cat}
                           type="button"
                           onClick={() => setCategory(cat)}
-                          className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors duration-150 cursor-pointer ${
                             active
-                              ? 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900'
-                              : 'bg-white dark:bg-[#181B22] border border-stone-200 dark:border-zinc-800 text-stone-600 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800'
+                              ? 'border-[var(--accent)] text-[var(--ink-primary)]'
+                              : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                           }`}
                         >
-                          {catLabels[cat]}
+                          <span>{catLabels[cat]}</span>
+                          <span className="text-[11px] font-mono-meta text-[var(--ink-muted)]">
+                            {categoryCounts[cat]}
+                          </span>
                         </button>
                       )
                     })}
                   </div>
 
-                  <span className="text-xs font-medium text-stone-500 dark:text-zinc-400 inline-flex items-center gap-1.5">
-                    <Zap className="w-3.5 h-3.5 text-amber-500" />
-                    {ui.toolsReadyLabel(filteredTools.length)}
+                  <span className="pb-2 text-xs font-mono-meta text-[var(--ink-muted)]">
+                    {filteredTools.length} / {TOOLS.length}
                   </span>
                 </div>
 
                 {filteredTools.length === 0 ? (
-                  <div className="p-12 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#181B22] text-center text-sm text-stone-500 dark:text-zinc-400">
+                  <div className="p-12 rounded-[12px] border border-[var(--paper-hairline)] bg-[var(--paper-surface)] text-center text-sm text-[var(--ink-muted)]">
                     {ui.emptySearch}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {filteredTools.map((tool) => (
                       <ToolCard
                         key={tool.id}
@@ -417,12 +557,15 @@ export function App() {
           )}
         </main>
 
-        <footer className="border-t border-stone-200 dark:border-zinc-800 py-6 mt-12">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 dark:text-zinc-400">
+        <footer className="border-t border-[var(--paper-hairline)] py-6 mt-12">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
             <span>
-              <strong className="text-stone-800 dark:text-stone-200">{BRAND.name}</strong> — {ui.footerNote}
+              <strong className="font-medium text-[var(--ink-primary)]">{BRAND.name}</strong> —{' '}
+              {ui.footerNote}
             </span>
-            <span>{ui.footerOffline}</span>
+            <span className="font-mono-meta">
+              {ui.searchToolsCountLabel(TOOLS.length)} · {ui.footerOffline}
+            </span>
           </div>
         </footer>
 
